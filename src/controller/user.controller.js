@@ -91,3 +91,20 @@ export const deleteUser = async (req, res) => {
   }
   res.status(200).json({ message: "User Delete Successfully" });
 };
+
+// Use index..........
+export const findUser = async(req, res) => {
+  try {
+    const {email} = req.query;
+    const result = await User.find({email}).explain("executionStats");
+    res.status(200).json({
+      message: "Email search Explain result",
+      stats: result.executionStats,
+    })
+  } catch (error) {
+    res.status(500).json({
+      message: "Server Error",
+      Error: error.message,
+    })
+  }
+}
